@@ -1,0 +1,14 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+display_name: iris-train
+experiment_name: iris-azure-ml
+description: Train an Iris classifier with scikit-learn
+code: .
+command: python train.py --C ${{inputs.C}}
+inputs:
+  C: 1.0
+environment:
+  image: mcr.microsoft.com/azureml/openmpi4.1.0-ubuntu22.04:latest
+  conda_file: conda.yml
+# Change cpu-cluster to the name of your own compute cluster
+compute: azureml:cpu-cluster
